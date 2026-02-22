@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Student Portfolio Manager</h1>
+            <p>Track your projects with tags and links</p>
+        </div>
+
+        <!-- Add Project Form -->
+        <div class="card">
+            <h2>Add New Project</h2>
+            <div class="form">
+                <div class="input-group">
+                    <label>Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label>Project Title</label>
+                    <input type="text" id="projectTitle" placeholder="e.g., Weather App">
+                </div>
+
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="projectDescription" placeholder="Brief description of your project"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Project Link</label>
+                    <input type="text" id="projectLink" placeholder="e.g., github.com/username/project">
+                </div>
+
+                <div class="input-group">
+                    <label>Tags (comma-separated)</label>
+                    <input type="text" id="projectTags" placeholder="e.g., JavaScript, Web, API">
+                </div>
+
+                <div class="input-group">
+                    <label>Year Completed</label>
+                    <input type="text" id="projectYear" placeholder="e.g., 2024">
+                </div>
+
+                <button class="btn-primary" onclick="addProject()">Add Project</button>
+            </div>
+        </div>
+
+        <!-- Filter and Export Controls -->
+        <div class="card controls" id="controlSection" style="display: none;">
+            <div class="control-group">
+                <div class="input-group">
+                    <label>Filter by Tag</label>
+                    <select id="filterTag" onchange="filterProjects()">
+                        <option value="">All Projects</option>
+                    </select>
+                </div>
+                <button class="btn-success" onclick="generateReport()">Generate Report</button>
+                <button class="btn-info" onclick="exportCSV()">Export CSV</button>
+            </div>
+        </div>
+
+        <!-- Projects Display Area -->
+        <div id="projectsList"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
